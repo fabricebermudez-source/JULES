@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioSync Studio - Alternative PluralEyes Template HTML</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Application Header -->
+  <header>
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v20M17 5v14M7 8v8M2 11v2M22 11v2"/>
+      </svg>
+      <span>AudioSync</span> Studio
+    </div>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <span class="badge">Alternative PluralEyes</span>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main>
+    <!-- Top Action & Control Bar -->
+    <div class="control-bar">
+      <div class="controls-group">
+        <button id="btn-sync-all" class="btn btn-primary" disabled>
+          ⚡ Synchroniser les Pistes (Auto-Sync)
+        </button>
+        <button id="btn-load-demo" class="btn">
+          🎵 Charger Démo
+        </button>
+      </div>
+
+      <div class="controls-group">
+        <label for="fps-select" style="font-size: 0.875rem; color: var(--text-muted);">Frame Rate (FPS):</label>
+        <select id="fps-select" class="fps-select">
+          <option value="24">24 fps (Cinéma)</option>
+          <option value="25" selected>25 fps (PAL / Europe)</option>
+          <option value="29.97">29.97 fps (NTSC)</option>
+          <option value="30">30 fps</option>
+          <option value="60">60 fps</option>
+        </select>
+
+        <button id="btn-export-xml" class="btn btn-accent" disabled>
+          🎬 Exporter XML (Premiere/FCP)
+        </button>
+        <button id="btn-export-edl" class="btn" disabled>
+          📄 Exporter EDL
+        </button>
+      </div>
+    </div>
+
+    <!-- Drag and Drop Media Upload Zone -->
+    <div class="drop-zone" id="drop-zone">
+      <input type="file" id="file-input" multiple accept="audio/*,video/*" style="display: none;">
+      <div class="drop-zone-icon">📁</div>
+      <div class="drop-zone-text">Glissez-déposez vos fichiers Audio/Vidéo ici ou cliquez pour parcourir</div>
+      <div class="drop-zone-subtext">Formats supportés: WAV, MP3, AAC, M4A, MP4, MOV (Première piste = Référence)</div>
+    </div>
+
+    <!-- Tracks & Timeline Panel -->
+    <div class="timeline-section">
+      <div class="section-title">
+        <span>Timeline des Pistes Audio / Vidéo</span>
+        <span id="track-count-badge" style="font-size: 0.85rem; color: var(--text-muted);">0 piste(s)</span>
+      </div>
+
+      <div id="track-list" class="track-list">
+        <!-- Tracks rendered dynamically by JavaScript -->
+        <div style="text-align: center; color: var(--text-muted); padding: 2rem;" id="empty-state">
+          Aucune piste chargée. Importez des fichiers audio/vidéo ou cliquez sur "Charger Démo".
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Export Dialog Modal -->
+  <div class="modal-overlay" id="export-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Exportation de la Séquence</div>
+        <button class="close-btn" id="modal-close">&times;</button>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--text-muted);" id="modal-desc">
+        Copiez le contenu ci-dessous ou téléchargez le fichier pour l'importer dans votre logiciel de montage (Premiere Pro, DaVinci Resolve, Final Cut Pro).
+      </p>
+      <pre class="export-code" id="export-code-content"></pre>
+      <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+        <button id="btn-download-file" class="btn btn-primary">💾 Télécharger Fichier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    AudioSync Studio - Modèle HTML & Alternative PluralEyes open-source pour la synchronisation automatique des médias audio/vidéo.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="sync-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
