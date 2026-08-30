@@ -1,0 +1,48 @@
+{
+  "id": "com.adobe.premiere.ai.sfxgenerator",
+  "name": "AI Auto SFX & Ambience Generator",
+  "version": "1.0.0",
+  "main": "index.html",
+  "manifestVersion": 5,
+  "host": [
+    {
+      "app": "PPRO",
+      "minVersion": "22.0.0"
+    }
+  ],
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "autoSfxPanel",
+      "label": {
+        "default": "Auto SFX Generator"
+      },
+      "minimumSize": {
+        "width": 380,
+        "height": 600
+      },
+      "preferredDockSize": {
+        "width": 400,
+        "height": 700
+      }
+    }
+  ],
+  "icons": [
+    {
+      "width": 23,
+      "height": 23,
+      "path": "icons/icon-dark.png",
+      "scale": [1, 2],
+      "theme": ["dark", "darkest"]
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "request",
+    "network": {
+      "domains": [
+        "http://127.0.0.1:5000",
+        "http://localhost:5000"
+      ]
+    }
+  }
+}

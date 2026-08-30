@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur Auto SFX Premiere Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="container">
+        <header class="header">
+            <h2>Générateur Auto SFX & Bruitages</h2>
+            <p class="subtitle">Analyse vidéo locale & Génération SFX (Pas de musique)</p>
+        </header>
+
+        <section class="server-status-section">
+            <div id="status-indicator" class="status-badge offline">
+                <span class="status-dot"></span>
+                <span id="status-text">Serveur local déconnecté</span>
+            </div>
+            <button id="btn-reconnect" class="btn btn-secondary btn-small">Vérifier Serveur</button>
+        </section>
+
+        <section class="analysis-section">
+            <h3>1. Analyse de la Séquence</h3>
+            <p class="help-text">Analyse les images de la séquence active pour détecter les événements visuels (pluie, mer, vent, pas, véhicule, porte, etc.).</p>
+            <div class="form-group">
+                <label for="sample-rate">Fréquence d'échantillonnage de l'analyse :</label>
+                <select id="sample-rate" class="select-input">
+                    <option value="1">Chaque 1 seconde (Précis)</option>
+                    <option value="2" selected>Chaque 2 secondes (Équilibré)</option>
+                    <option value="5">Chaque 5 secondes (Rapide)</option>
+                </select>
+            </div>
+            <button id="btn-analyze" class="btn btn-primary btn-full">
+                🔍 Analyser la séquence active
+            </button>
+            <div id="analysis-progress" class="progress-bar hidden">
+                <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+                <span id="progress-label" class="progress-label">0%</span>
+            </div>
+        </section>
+
+        <section class="events-section">
+            <h3>2. Événements détectés & Variations SFX</h3>
+            <div id="events-list" class="events-list">
+                <div class="empty-state">
+                    Aucune analyse effectuée. Lancez l'analyse pour détecter les effets sonores à générer.
+                </div>
+            </div>
+        </section>
+
+        <section class="actions-section">
+            <h3>3. Insertion dans le Montage</h3>
+            <p class="help-text">Les sons générés seront automatiquement placés sur les pistes audio libres de votre séquence Premiere Pro.</p>
+            <button id="btn-import-all" class="btn btn-success btn-full" disabled>
+                🎵 Générer & Insérer tous les SFX dans Premiere Pro
+            </button>
+        </section>
+
+        <footer class="footer">
+            <span id="footer-info">Local SFX Generator v1.0.0</span>
+        </footer>
+    </div>
+
+    <script src="src/localServerClient.js"></script>
+    <script src="src/pproApi.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
